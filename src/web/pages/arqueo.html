@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arqueo de Caja - Restaurante El Ayuno</title>
+<link rel="stylesheet" href="web/styles/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+</head>
+<body>
+<div class="container">
+    <h2 class="text-center">Restaurante "El Ayuno"</h2>
+    <h3 class="text-center">Arqueo de caja al <span id="fecha-arqueo"></span></h3>
+
+    <div class="text-center mt-2 mb-2">
+        <h3>Caja Total = <span id="total-caja">$0.00</span></h3>
+    </div>
+
+    <h3>Billetes</h3>
+    <table>
+        <thead>
+            <tr><th>Denominación</th><th class="text-center">Cantidad</th><th class="text-right">Total</th></tr>
+        </thead>
+        <tbody id="tabla-billetes"></tbody>
+    </table>
+
+    <h3>Monedas</h3>
+    <table>
+        <thead>
+            <tr><th>Denominación</th><th class="text-center">Cantidad</th><th class="text-right">Total</th></tr>
+        </thead>
+        <tbody id="tabla-monedas"></tbody>
+    </table>
+
+    <div class="text-right mt-2">
+        <h3>Total General: <span id="suma-total">$0.00</span></h3>
+    </div>
+
+    <input type="hidden" id="saldo_contable" value="0">
+
+    <div class="text-center mt-2">
+    <label for="nombre-responsable"><strong>Responsable:</strong></label><br>
+    <input 
+        type="text" 
+        id="nombre-responsable" 
+        placeholder="Nombre del responsable" 
+        style="padding:6px; width:60%; margin-top:5px; margin-bottom:10px;"
+    ><br>
+    <button id="btn-guardar-arqueo">Guardar Arqueo</button>
+</div>
+
+
+    <div class="mt-2">
+        <h3>Historial de Arqueos</h3>
+        <div id="historial-arqueos">
+            <p>Cargando arqueos anteriores...</p>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de firma -->
+<div class="modal" id="firmaModal">
+    <div class="modal-content">
+        <h3>Firmas Requeridas</h3>
+        <div class="firma">
+            <label>Responsable:</label>
+            <canvas id="firma-responsable" class="canvas-firma"></canvas>
+            <button type="button" id="limpiar-firma-responsable">Limpiar</button>
+        </div>
+        <div class="firma">
+            <label>Autorizador:</label>
+            <canvas id="firma-autorizador" class="canvas-firma"></canvas>
+            <button type="button" id="limpiar-firma-autorizador">Limpiar</button>
+        </div>
+        <div class="modal-buttons">
+            <button id="firmarGuardar">Firmar y Guardar</button>
+            <button id="firmarCancelar" class="cancelBtn">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+<script src="/web/middleware/arqueo.js"></script>
+</body>
+</html>
